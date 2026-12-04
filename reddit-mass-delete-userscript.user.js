@@ -9,9 +9,9 @@
 // @match        https://old.reddit.com/*
 // @icon         https://www.reddit.com/favicon.ico
 // @homepageURL  https://github.com/chirag127/reddit-mass-delete-userscript
-// @supportURL   https://github.com/chirag127/reddit-mass-delete-userscript/issues
-// @downloadURL  https://github.com/chirag127/reddit-mass-delete-userscript/raw/main/reddit-mass-delete-userscript.user.js
-// @updateURL    https://github.com/chirag127/reddit-mass-delete-userscript/raw/main/reddit-mass-delete-userscript.user.js
+// @supportURL  https://github.com/chirag127/reddit-mass-delete-userscript/issues
+// @downloadURL  https://raw.githubusercontent.com/chirag127/reddit-mass-delete-userscript/main/reddit-mass-delete.user.js
+// @updateURL  https://raw.githubusercontent.com/chirag127/reddit-mass-delete-userscript/main/reddit-mass-delete.user.js
 // @grant        GM_getValue
 // @grant        GM_setValue
 // @noframes
