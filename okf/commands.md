@@ -3,6 +3,8 @@ type: Playbook
 description: Local commands for checking the userscript.
 tags: [commands, verification]
 generated: {by: claude-code, at: 2026-12-07}
+sources: [reddit-mass-delete.user.js]
+verified: 2026-12-07
 ---
 
 # Commands
