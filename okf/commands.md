@@ -4,7 +4,7 @@ description: Local commands for checking the userscript.
 tags: [commands, verification]
 generated: {by: claude-code, at: 2026-12-07}
 sources: [reddit-mass-delete.user.js]
-verified: 2026-12-07
+verified: 2026-12-10
 ---
 
 # Commands
@@ -18,14 +18,6 @@ node --check reddit-mass-delete.user.js
 ```
 
 Healthy output: nothing, exit code 0. Verified 2026-12-07.
-
-## Copy check
-
-```bash
-cmp reddit-mass-delete.user.js reddit-mass-delete-userscript.user.js && echo SAME
-```
-
-Healthy output: `SAME`. Verified 2026-12-07.
 
 ## Live check
 

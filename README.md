@@ -60,7 +60,6 @@ Settings persist in GM storage under `rdmd.sub`, `rdmd.from`, `rdmd.to`, `rdmd.k
 | File | Purpose |
 |------|---------|
 | `reddit-mass-delete.user.js` | The script. Edit this. |
-| `reddit-mass-delete-userscript.user.js` | Byte-identical copy of the script. [GUESS] kept for old install links. |
 | `AGENTS.md` | Agent and maintainer rules. |
 | `okf/` | Knowledge bundle. |
 
