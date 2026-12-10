@@ -1,10 +1,10 @@
-# AGENTS.md — reddit-mass-delete
+# reddit-mass-delete
 
 Guidance for AI coding agents (and humans) working on this repository.
 
 ## 🎯 What this repo is
 
-One userscript, `reddit-mass-delete-userscript.user.js`, at the repo root. It lists your own comments/posts by subreddit and date range and deletes them through Reddit's JSON API.
+One userscript, `reddit-mass-delete.user.js`, at the repo root. It lists your own comments/posts by subreddit and date range and deletes them through Reddit's JSON API.
 
 ## 🔌 Endpoint notes (API-first)
 
@@ -36,8 +36,9 @@ no custom header is needed.
 
 ## 🧪 Test with sctl
 
+Install the reviewed artifact through the normal approval flow when separately authorized.
+
 ```bash
-sctl install ./reddit-mass-delete-userscript.user.js
 sctl page goto "https://www.reddit.com/"
 sctl page eval "document.querySelector('#rdmd-panel') !== null"
 sctl page eval "document.querySelector('#rdmd-cap').value = '3'"
@@ -52,9 +53,8 @@ Confirm the table fills, the Dry run log lists at most the cap, and a 3-item rea
 
 | File | Purpose |
 |------|---------|
-| `reddit-mass-delete-userscript.user.js` | The script. Edit this. |
+| `reddit-mass-delete.user.js` | The script. Edit this. |
 | `README.md` | User-facing docs. |
-| `okf/` | Generated scoped bundle. |
 
 ## 📌 Known fragility
 
@@ -62,34 +62,10 @@ Confirm the table fills, the Dry run log lists at most the cap, and a 3-item rea
 - New Reddit's `window.___r` shape changes; the three-source `modhash()` ladder must stay.
 - `editusertext` refuses archived posts and link posts; treat a failed edit as non-fatal and continue to delete.
 
-<!-- okf-requirement -->
-## 📚 Documentation lives in ONE place (mandatory)
+## Why this file remains
 
-All documentation for every repository in this workspace is **single-sourced** in the
-umbrella repository:
+These rules preserve this script's platform-specific behavior and compatibility boundaries; the collection guide does not define them.
 
-```
-c:\ws\docs\okf├── bundle.md            collection overview
-├── index.md             catalogue of every concept and script note
-├── concepts/            shared knowledge (architecture, testing, metadata, …)
-└── scripts/             one note per userscript repository
-```
+## Local syntax check
 
-### Rules
-
-1. **Never create an `okf/` folder in this repository.** It is not duplicated here, by
-   design. There was once a copy in every repo: 278 files describing 42 unique documents,
-   with `concepts/architecture.md` physically present 32 times. Every edit had to be
-   propagated to 30 repositories and drift was unavoidable.
-2. **Never hand-edit a copy.** There are no copies. Edit the canonical file under
-   `c:\ws\docs\okf\`.
-3. **This repository's note is** `c:\ws\docs\okf\scripts\<repo-name>.md`. If it does not
-   exist, add it before adding the script.
-4. **Link, do not paste.** In `README.md`, link to the canonical note with a relative path
-   from the workspace, e.g. `[documentation](../../../../../docs/okf/scripts/<repo-name>.md)`.
-5. **Verify** with `node c:\ws\scripts\check-okf.mjs` — it exits `0` only when nothing is
-   duplicated and every repository is linked and documented.
-6. When adding a new script: create the repo, add `docs/okf/scripts/<repo-name>.md`, add it
-   to the tables in `docs/okf/bundle.md` and `docs/okf/index.md`, then run the checker.
-
-Full detail: `c:\ws\docs\okf\concepts\okf-requirement.md`.
+Run `node --check reddit-mass-delete.user.js` from this repository. This checks syntax, not installed or live-site behavior.
